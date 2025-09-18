@@ -8,10 +8,16 @@ for i in range(n):
 while True:
     answer = input("Для сортировки по возрастанию введите \"возр\"\nдля сортировки по убыванию введите \"убыв\"\n")
     if answer == "возр":
-        listToSort.sort()
+        for i in range(n - 1):
+            for j in range(n - 1 - i):
+                if listToSort[j] > listToSort[j + 1]:
+                    listToSort[j], listToSort[j + 1] = listToSort[j + 1], listToSort[j]
         break
     elif answer == "убыв":
-        listToSort.sort(reverse=True)
+        for i in range(n - 1):
+            for j in range(n - 1 - i):
+                if listToSort[j] < listToSort[j + 1]:
+                    listToSort[j], listToSort[j + 1] = listToSort[j + 1], listToSort[j]
         break
     else:
         print("Попробуйте еще раз")
